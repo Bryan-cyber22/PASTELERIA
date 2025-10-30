@@ -1,0 +1,87 @@
+<!-- nosotros.html (Página de Acerca de) -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acerca de - Panadería Dulce Hogar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Roboto', sans-serif; margin: 0; padding: 0; background-color: #fdfdfd; color: #4a4a4a; }
+        header { background: linear-gradient(90deg, #ffe4e1, #ffb6c1); color: #4a4a4a; padding: 60px 20px; text-align: center; border-bottom-left-radius: 50px; border-bottom-right-radius: 50px; }
+        header h1 { font-family: 'Playfair Display', serif; font-size: 60px; margin: 0; text-shadow: 1px 1px #ff69b4; }
+        nav { background-color: #ffb6c1; padding: 20px; text-align: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        nav a { color: #fff; margin: 0 25px; text-decoration: none; font-weight: bold; font-size: 20px; transition: color 0.3s; }
+        nav a:hover { color: #ff69b4; }
+        .user-info { color: #ff69b4; font-size: 20px; position: absolute; right: 25px; }
+        .section { padding: 80px 20px; text-align: center; max-width: 1300px; margin: 0 auto; }
+        .section h2 { font-family: 'Playfair Display', serif; font-size: 40px; margin-bottom: 30px; color: #ff69b4; }
+        .section p { font-size: 20px; line-height: 1.8; max-width: 900px; margin: 0 auto 30px; }
+        ul { list-style-type: none; padding: 0; max-width: 900px; margin: 0 auto; }
+        li { font-size: 20px; margin: 20px 0; background: #fff; padding: 20px; border-radius: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .team-img { width: 100%; max-width: 700px; margin: 30px auto; display: block; border-radius: 25px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); }
+        footer { background: linear-gradient(90deg, #ffe4e1, #ffb6c1); color: #4a4a4a; text-align: center; padding: 25px; font-size: 16px; border-top-left-radius: 50px; border-top-right-radius: 50px; }
+    </style>
+</head>
+<body onload="displayUserInfo()">
+    <header>
+        <h1>Acerca de Nosotros</h1>
+    </header>
+    <nav>
+        <div>
+            <a href="index.html">Inicio</a>
+            <a href="terminos.html">terminos y condiciones</a>
+            <a href="menu.html">Productos</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="galeria.html">Galería</a>
+            <a href="contacto.html">Contacto</a>
+            <a href="blog.html">Blog</a>
+            <a href="carrito.html">Carrito</a>
+            <a href="login.html">Login</a>
+            <a href="#" onclick="logout()" id="logoutLink" style="display: none;">Cerrar Sesión</a>
+        </div>
+        <span class="user-info" id="userInfo"></span>
+    </nav>
+    <div class="section">
+        <h2>Nuestra Historia</h2>
+        <p>Fundados en 2020, comenzamos como una pequeña panadería en la ciudad, apasionados por los panes y pasteles perfectos. Hoy, somos un referente en panadería artesanal, con un toque elegante y moderno.</p>
+    
+    </div>
+    <div class="section" style="background: #ffe4e1;">
+        <h2>Misión</h2>
+        <p>Proporcionar experiencias culinarias inolvidables con panes y pasteles hechos con amor, ingredientes frescos y un servicio impecable.</p>
+    </div>
+    <div class="section">
+        <h2>Visión</h2>
+        <p>Expandirnos a nivel nacional, manteniendo nuestra esencia de calidad y innovación en cada producto.</p>
+    </div>
+    <div class="section" style="background: #ffe4e1;">
+        <h2>Valores</h2>
+        <ul>
+            <li>Hecho con pasión artesanal</li>
+            <li>Ingredientes frescos y locales</li>
+            <li>Compromiso con la calidad</li>
+            <li>Servicio al cliente excepcional</li>
+            <li>Innovación en sabores</li>
+        </ul>
+    </div>
+    <footer>
+        <p>&copy; 2025 Panadería Dulce Hogar. Todos los derechos reservados.</p>
+    </footer>
+    <script>
+        function displayUserInfo() {
+            const user = JSON.parse(localStorage.getItem('loggedInUser'));
+            if (user) {
+                document.getElementById('userInfo').textContent = `Bienvenido, ${user.username}`;
+                document.getElementById('logoutLink').style.display = 'inline';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('loggedInUser');
+            localStorage.removeItem('cart');
+            window.location.reload();
+        }
+    </script>
+</body>
+</html>

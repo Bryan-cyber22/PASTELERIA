@@ -1,0 +1,80 @@
+<!-- blog.html (Página de Blog) -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Panadería Dulce Hogar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Roboto', sans-serif; margin: 0; padding: 0; background-color: #fdfdfd; color: #4a4a4a; }
+        header { background: linear-gradient(90deg, #ffe4e1, #ffb6c1); color: #4a4a4a; padding: 60px 20px; text-align: center; border-bottom-left-radius: 50px; border-bottom-right-radius: 50px; }
+        header h1 { font-family: 'Playfair Display', serif; font-size: 60px; margin: 0; text-shadow: 1px 1px #ff69b4; }
+        nav { background-color: #ffb6c1; padding: 20px; text-align: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        nav a { color: #fff; margin: 0 25px; text-decoration: none; font-weight: bold; font-size: 20px; transition: color 0.3s; }
+        nav a:hover { color: #ff69b4; }
+        .user-info { color: #ff69b4; font-size: 20px; position: absolute; right: 25px; }
+        .section { padding: 80px 20px; max-width: 1300px; margin: 0 auto; }
+        .post { background: #fff; border-radius: 25px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); padding: 40px; margin-bottom: 50px; text-align: left; }
+        .post h2 { font-family: 'Playfair Display', serif; font-size: 36px; margin-bottom: 15px; color: #ff69b4; }
+        .post p { font-size: 18px; line-height: 1.8; }
+        .post-img { width: 100%; border-radius: 25px; margin-bottom: 25px; }
+        footer { background: linear-gradient(90deg, #ffe4e1, #ffb6c1); color: #4a4a4a; text-align: center; padding: 25px; font-size: 16px; border-top-left-radius: 50px; border-top-right-radius: 50px; }
+    </style>
+</head>
+<body onload="displayUserInfo()">
+    <header>
+        <h1>Blog</h1>
+    </header>
+    <nav>
+        <div>
+            <a href="index.html">Inicio</a>
+            <a href="terminos.html">terminos y condiciones</a>
+            <a href="menu.html">Productos</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="galeria.html">Galería</a>
+            <a href="contacto.html">Contacto</a>
+            <a href="blog.html">Blog</a>
+            <a href="carrito.html">Carrito</a>
+            <a href="login.html">Login</a>
+            <a href="#" onclick="logout()" id="logoutLink" style="display: none;">Cerrar Sesión</a>
+        </div>
+        <span class="user-info" id="userInfo"></span>
+    </nav>
+    <div class="section">
+        <div class="post">
+            
+            <h2>Nuevo Lanzamiento: Pastel Mexicano</h2>
+            <p>Descubre nuestro nuevo pastel con sabores picantes y auténticos. ¡No te lo pierdas!</p>
+        </div>
+        <div class="post">
+           
+            <h2>Tips de Repostería: Cómo Hacer Pasteles Perfectos</h2>
+            <p>Consejos expertos para hacer pasteles en casa.</p>
+        </div>
+        <div class="post">
+            
+            <h2>Promociones: Descuento en Pasteles</h2>
+            <p>¡20% off en pasteles este mes!</p>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2025 Panadería Dulce Hogar. Todos los derechos reservados.</p>
+    </footer>
+    <script>
+        function displayUserInfo() {
+            const user = JSON.parse(localStorage.getItem('loggedInUser'));
+            if (user) {
+                document.getElementById('userInfo').textContent = `Bienvenido, ${user.username}`;
+                document.getElementById('logoutLink').style.display = 'inline';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('loggedInUser');
+            localStorage.removeItem('cart');
+            window.location.reload();
+        }
+    </script>
+</body>
+</html>

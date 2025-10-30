@@ -1,0 +1,263 @@
+<!-- carrito.html (Página de Carrito de Compras con Opciones de Pago y Generación de PDF) -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito - Panadería Dulce Hogar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Incluye jsPDF para generar PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        body { font-family: 'Roboto', sans-serif; margin: 0; padding: 0; background-color: #fdfdfd; color: #4a4a4a; }
+        header { background: linear-gradient(90deg, #ffe4e1, #ffb6c1); color: #4a4a4a; padding: 60px 20px; text-align: center; border-bottom-left-radius: 50px; border-bottom-right-radius: 50px; }
+        header h1 { font-family: 'Playfair Display', serif; font-size: 60px; margin: 0; text-shadow: 1px 1px #ff69b4; }
+        nav { background-color: #ffb6c1; padding: 20px; text-align: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        nav a { color: #fff; margin: 0 25px; text-decoration: none; font-weight: bold; font-size: 20px; transition: color 0.3s; }
+        nav a:hover { color: #ff69b4; }
+        .user-info { color: #ff69b4; font-size: 20px; position: absolute; right: 25px; top: 20px; }
+        .section { padding: 80px 20px; text-align: center; max-width: 900px; margin: 0 auto; }
+        .cart-container { background: #fff; padding: 40px; border-radius: 25px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); position: relative; }
+        .empty-cart { font-size: 24px; color: #ff69b4; margin: 40px 0; }
+        #cartItems { list-style-type: none; padding: 0; margin: 20px 0; }
+        #cartItems li { font-size: 20px; margin: 15px 0; display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #ffe4e1; border-radius: 15px; }
+        #cartItems .remove-btn { background: #ff69b4; color: #fff; border: none; padding: 8px 15px; border-radius: 20px; cursor: pointer; font-size: 14px; }
+        #cartItems .remove-btn:hover { background: #ff1493; }
+        .total { font-size: 26px; font-weight: bold; color: #ff69b4; margin: 30px 0; }
+        .payment-options { margin: 40px 0; }
+        .payment-options h3 { font-family: 'Playfair Display', serif; font-size: 28px; color: #ff69b4; margin-bottom: 20px; }
+        .payment-method { display: inline-block; margin: 15px; padding: 20px 30px; background: #fff; border: 2px solid #ffb6c1; border-radius: 25px; cursor: pointer; transition: all 0.3s; width: 180px; text-align: center; }
+        .payment-method:hover, .payment-method.selected { border-color: #ff69b4; background: #ffe4e1; }
+        .payment-method img { width: 60px; height: 40px; object-fit: contain; margin-bottom: 10px; }
+        .payment-method p { margin: 5px 0 0; font-weight: bold; color: #4a4a4a; }
+        .checkout-btn { background-color: #ffb6c1; color: #fff; border: none; padding: 18px 40px; border-radius: 30px; cursor: pointer; font-size: 22px; font-weight: bold; transition: background 0.3s; margin-top: 30px; }
+        .checkout-btn:hover { background-color: #ff69b4; }
+        .checkout-btn:disabled { background-color: #ccc; cursor: not-allowed; }
+        .modal { display: none; position: fixed; z-index: 200; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.6); justify-content: center; align-items: center; }
+        .modal-content { background: #fff; padding: 40px; border-radius: 25px; box-shadow: 0 12px 24px rgba(0,0,0,0.2); text-align: center; max-width: 500px; width: 90%; position: relative; }
+        .close { color: #aaa; float: right; font-size: 32px; font-weight: bold; position: absolute; top: 15px; right: 25px; cursor: pointer; }
+        .close:hover { color: #ff69b4; }
+        .modal h2 { font-family: 'Playfair Display', serif; color: #ff69b4; margin-bottom: 20px; }
+        .modal p { font-size: 18px; margin: 15px 0; }
+        .modal button { background-color: #ffb6c1; color: #fff; border: none; padding: 15px 35px; border-radius: 30px; cursor: pointer; font-size: 18px; margin: 10px; transition: background 0.3s; }
+        .modal button:hover { background-color: #ff69b4; }
+        footer { background: linear-gradient(90deg, #ffe4e1, #ffb6c1); color: #4a4a4a; text-align: center; padding: 25px; font-size: 16px; border-top-left-radius: 50px; border-top-right-radius: 50px; }
+    </style>
+</head>
+<body onload="displayUserInfo(); checkLogin(); loadCart()">
+    <header>
+        <h1>Tu Carrito</h1>
+    </header>
+    <nav>
+        <div>
+            <a href="index.html">Inicio</a>
+            <a href="terminos.html">terminos y condiciones</a>
+            <a href="menu.html">Productos</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="galeria.html">Galería</a>
+            <a href="contacto.html">Contacto</a>
+            <a href="blog.html">Blog</a>
+            <a href="carrito.html">Carrito</a>
+            <a href="login.html">Login</a>
+            <a href="#" onclick="logout()" id="logoutLink" style="display: none;">Cerrar Sesión</a>
+        </div>
+        <span class="user-info" id="userInfo"></span>
+    </nav>
+
+    <div class="section">
+        <div class="cart-container">
+            <div id="emptyMessage" class="empty-cart">Tu carrito está vacío. ¡Agrega algunos productos deliciosos!</div>
+            <ul id="cartItems"></ul>
+            <div class="total">Total: $<span id="totalAmount">0</span></div>
+
+            <div class="payment-options">
+                <h3>Selecciona Método de Pago</h3>
+                <div class="payment-method" data-method="paypal" onclick="selectPayment(this)">
+                    <img src="data:image/jpeg;base64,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" alt="PayPal">
+                    <p>PayPal</p>
+                </div>
+                <div class="payment-method" data-method="tarjeta" onclick="selectPayment(this)">
+                    <img src="https://img.icons8.com/color/48/000000/credit-card.png" alt="Tarjeta">
+                    <p>Tarjeta</p>
+                </div>
+                <div class="payment-method" data-method="oxxo" onclick="selectPayment(this)">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrDS_-_ms7HALxsj0G96DkMMNiyLjmuLdbFw&s" alt="OXXO" style="height: 35px;">
+                    <p>OXXO</p>
+                </div>
+                <div class="payment-method" data-method="transferencia" onclick="selectPayment(this)">
+                    <img src="https://img.icons8.com/color/48/000000/bank.png" alt="Transferencia">
+                    <p>Transferencia</p>
+                </div>
+            </div>
+
+            <button class="checkout-btn" id="checkoutBtn" onclick="openPaymentModal()" disabled>Proceder al Pago</button>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmación de Pago -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Confirmar Compra</h2>
+            <p><strong>Método seleccionado:</strong> <span id="selectedMethodText"></span></p>
+            <p><strong>Total a pagar:</strong> $<span id="modalTotal">0</span></p>
+            <p>Al confirmar, se generará tu ticket en PDF.</p>
+            <button onclick="processPayment()">Confirmar y Generar PDF</button>
+            <button onclick="closeModal()">Cancelar</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Panadería Dulce Hogar. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        let selectedPayment = '';
+
+        function checkLogin() {
+            if (!localStorage.getItem('loggedInUser')) {
+                alert('Por favor, inicia sesión para ver tu carrito.');
+                window.location.href = 'login.html';
+                return;
+            }
+        }
+
+        function loadCart() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let total = 0;
+            const cartItems = document.getElementById('cartItems');
+            const emptyMessage = document.getElementById('emptyMessage');
+            cartItems.innerHTML = '';
+
+            if (cart.length === 0) {
+                emptyMessage.style.display = 'block';
+                document.getElementById('checkoutBtn').disabled = true;
+                return;
+            }
+
+            emptyMessage.style.display = 'none';
+            cart.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <span>${item.name} - $${item.price}</span>
+                    <button class="remove-btn" onclick="removeFromCart(${index})">Eliminar</button>
+                `;
+                cartItems.appendChild(li);
+                total += item.price;
+            });
+
+            document.getElementById('totalAmount').textContent = total;
+            document.getElementById('modalTotal').textContent = total;
+            document.getElementById('checkoutBtn').disabled = !selectedPayment;
+        }
+
+        function removeFromCart(index) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            loadCart();
+        }
+
+        function selectPayment(element) {
+            document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedPayment = element.getAttribute('data-method');
+            const methodText = element.querySelector('p').textContent;
+            document.getElementById('selectedMethodText').textContent = methodText;
+            document.getElementById('checkoutBtn').disabled = false;
+        }
+
+        function openPaymentModal() {
+            if (!selectedPayment) {
+                alert('Por favor selecciona un método de pago.');
+                return;
+            }
+            document.getElementById('paymentModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('paymentModal').style.display = 'none';
+        }
+
+        function processPayment() {
+            const user = JSON.parse(localStorage.getItem('loggedInUser'));
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const total = document.getElementById('totalAmount').textContent;
+            const method = document.getElementById('selectedMethodText').textContent;
+
+            // Generar PDF con jsPDF
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            // Encabezado
+            doc.setFontSize(20);
+            doc.setTextColor(255, 105, 180);
+            doc.text('Panadería Dulce Hogar', 105, 20, { align: 'center' });
+            doc.setFontSize(14);
+            doc.setTextColor(74, 74, 74);
+            doc.text('Ticket de Compra', 105, 30, { align: 'center' });
+
+            // Información del cliente
+            doc.setFontSize(12);
+            doc.text(`Cliente: ${user.username}`, 20, 50);
+            doc.text(`Correo: ${user.email}`, 20, 60);
+            doc.text(`Fecha: ${new Date().toLocaleString()}`, 20, 70);
+            doc.text(`Método de Pago: ${method}`, 20, 80);
+
+            // Línea separadora
+            doc.setLineWidth(0.5);
+            doc.line(20, 90, 190, 90);
+
+            // Productos
+            let y = 100;
+            doc.setFontSize(11);
+            cart.forEach(item => {
+                doc.text(`${item.name} - $${item.price}`, 25, y);
+                y += 10;
+            });
+
+            // Total
+            doc.setFontSize(14);
+            doc.setTextColor(255, 105, 180);
+            doc.text(`Total: $${total}`, 105, y + 10, { align: 'center' });
+
+            // Pie de página
+            doc.setFontSize(10);
+            doc.setTextColor(100, 100, 100);
+            doc.text('¡Gracias por tu compra! Visítanos pronto.', 105, y + 30, { align: 'center' });
+            doc.text('www.dulcehogar.com | @dulcehogar', 105, y + 38, { align: 'center' });
+
+            // Descargar PDF
+            doc.save(`ticket_dulcehogar_${Date.now()}.pdf`);
+
+            // Limpiar carrito
+            localStorage.removeItem('cart');
+            closeModal();
+            loadCart();
+            alert('¡Pago simulado exitoso! Tu ticket se ha descargado como PDF.');
+        }
+
+        function displayUserInfo() {
+            const user = JSON.parse(localStorage.getItem('loggedInUser'));
+            if (user) {
+                document.getElementById('userInfo').textContent = `Bienvenido, ${user.username}`;
+                document.getElementById('logoutLink').style.display = 'inline';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('loggedInUser');
+            localStorage.removeItem('cart');
+            window.location.href = 'index.html';
+        }
+
+        // Cerrar modal al hacer clic fuera
+        window.onclick = function(event) {
+            const modal = document.getElementById('paymentModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

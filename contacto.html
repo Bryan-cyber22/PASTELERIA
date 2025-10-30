@@ -1,0 +1,108 @@
+<!-- contacto.html (Página de Contacto) -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Panadería Dulce Hogar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Roboto', sans-serif; margin: 0; padding: 0; background-color: #fdfdfd; color: #4a4a4a; }
+        header { background: linear-gradient(90deg, #ffe4e1, #ffb6c1); color: #4a4a4a; padding: 60px 20px; text-align: center; border-bottom-left-radius: 50px; border-bottom-right-radius: 50px; }
+        header h1 { font-family: 'Playfair Display', serif; font-size: 60px; margin: 0; text-shadow: 1px 1px #ff69b4; }
+        nav { background-color: #ffb6c1; padding: 20px; text-align: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        nav a { color: #fff; margin: 0 25px; text-decoration: none; font-weight: bold; font-size: 20px; transition: color 0.3s; }
+        nav a:hover { color: #ff69b4; }
+        .user-info { color: #ff69b4; font-size: 20px; position: absolute; right: 25px; }
+        .section { padding: 80px 20px; text-align: center; max-width: 900px; margin: 0 auto; }
+        form { background: #fff; padding: 40px; border-radius: 25px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); }
+        input, textarea { width: 100%; padding: 15px; margin: 15px 0; border: 1px solid #ffb6c1; border-radius: 25px; font-size: 18px; }
+        button { background-color: #ffb6c1; color: #fff; border: none; padding: 15px 35px; border-radius: 30px; cursor: pointer; font-size: 20px; font-weight: bold; transition: background 0.3s; }
+        button:hover { background-color: #ff69b4; }
+        .contact-info { margin-top: 50px; font-size: 20px; }
+        .contact-info p { margin: 15px 0; display: flex; align-items: center; justify-content: center; }
+        .contact-info img { width: 40px; margin-right: 15px; }
+        .map { width: 100%; height: 400px; margin-top: 30px; border-radius: 25px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); }
+        footer { background: linear-gradient(90deg, #ffe4e1, #ffb6c1); color: #4a4a4a; text-align: center; padding: 25px; font-size: 16px; border-top-left-radius: 50px; border-top-right-radius: 50px; }
+    </style>
+</head>
+<body onload="displayUserInfo()">
+    <header>
+        <h1>Contacto</h1>
+    </header>
+    <nav>
+        <div>
+            <a href="index.html">Inicio</a>
+            <a href="nosotros.html">Acerca de</a>
+            <a href="menu.html">Productos</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="galeria.html">Galería</a>
+            <a href="contacto.html">Contacto</a>
+            <a href="blog.html">Blog</a>
+            <a href="carrito.html">Carrito</a>
+            <a href="login.html">Login</a>
+            <a href="#" onclick="logout()" id="logoutLink" style="display: none;">Cerrar Sesion</a>
+        </div>
+        <span class="user-info" id="userInfo"></span>
+    </nav>
+    <div class="section">
+        <h2>Envíanos un Mensaje</h2>
+        <form id="contactForm">
+            <input type="text" id="nombre" placeholder="Nombre" required>
+            <input type="email" id="correo" placeholder="Correo" required>
+            <textarea id="mensaje" placeholder="Mensaje" rows="5" required></textarea>
+            <button type="submit">Enviar</button>
+        </form>
+        <div id="successMessage" class="success-message">
+            Mensaje enviado correctamente, pronto nos contactaremos contigo.
+        </div>
+        <div class="contact-info">
+            <p><img src="data:image/jpeg;base64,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" alt="WhatsApp">WhatsApp: +123 456 7890</p>
+            <p><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg8CfS5eMAgxcncfmqgAzWnSWfMPzmAi4HJg&s" alt="Correo">Correo: info@dulcehogar.com</p>
+            <p><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYa1acjOvpSbBa_KwaPWsWJeQ7hMo696octw&s" alt="Redes">Redes Sociales: @dulcehogar en Instagram, Facebook, X</p>
+        </div>
+        <iframe class="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.6583!2d-99.133208!3d19.432608!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1f92b4b6db70f%3A0x1e5a8d8e7f6d0f0!2sBurger+King!5e0!3m2!1sen!2smx!4v1620000000000" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+    <footer>
+        <p>&copy; 2025 Panadería Dulce Hogar. Todos los derechos reservados.</p>
+    </footer>
+    <script>
+        function displayUserInfo() {
+            const user = JSON.parse(localStorage.getItem('loggedInUser'));
+            if (user) {
+                document.getElementById('userInfo').textContent = `Bienvenido, ${user.username}`;
+                document.getElementById('logoutLink').style.display = 'inline';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('loggedInUser');
+            localStorage.removeItem('cart');
+            window.location.reload();
+        }
+
+        function sendMessage(event) {
+            event.preventDefault();
+
+            const nombre = document.getElementById('nombre').value.trim();
+            const correo = document.getElementById('correo').value.trim();
+            const mensaje = document.getElementById('mensaje').value.trim();
+
+            if (!nombre || !correo || !mensaje) {
+                alert('Por favor, completa todos los campos.');
+                return;
+            }
+
+            const successMessage = document.getElementById('successMessage');
+            successMessage.style.display = 'block';
+
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+                document.getElementById('contactForm').reset();
+            }, 5000);
+        }
+
+        document.getElementById('contactForm').addEventListener('submit', sendMessage);
+    </script>
+</body>
+</html>

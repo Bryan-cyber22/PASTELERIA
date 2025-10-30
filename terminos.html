@@ -1,0 +1,123 @@
+<!-- terminos.html (Página de Términos y Condiciones completa y ampliada) -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Términos y Condiciones - Panadería Dulce Hogar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Roboto', sans-serif; margin: 0; padding: 0; background-color: #fdfdfd; color: #4a4a4a; }
+        header { background: linear-gradient(90deg, #ffe4e1, #ffb6c1); color: #4a4a4a; padding: 60px 20px; text-align: center; border-bottom-left-radius: 50px; border-bottom-right-radius: 50px; }
+        header h1 { font-family: 'Playfair Display', serif; font-size: 60px; margin: 0; text-shadow: 1px 1px #ff69b4; }
+        nav { background-color: #ffb6c1; padding: 20px; text-align: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        nav a { color: #fff; margin: 0 25px; text-decoration: none; font-weight: bold; font-size: 20px; transition: color 0.3s; }
+        nav a:hover { color: #ff69b4; }
+        .user-info { color: #ff69b4; font-size: 20px; position: absolute; right: 25px; }
+        .section { padding: 80px 20px; text-align: justify; max-width: 1100px; margin: 0 auto; line-height: 1.8; }
+        h2 { color: #ff69b4; font-family: 'Playfair Display', serif; margin-top: 40px; }
+        footer { background: linear-gradient(90deg, #ffe4e1, #ffb6c1); color: #4a4a4a; text-align: center; padding: 25px; font-size: 16px; border-top-left-radius: 50px; border-top-right-radius: 50px; }
+    </style>
+</head>
+<body onload="displayUserInfo()">
+    <header>
+        <h1>Términos y Condiciones</h1>
+    </header>
+    <nav>
+        <div>
+            <a href="index.html">Inicio</a>
+            <a href="terminos.html">terminos y condiciones</a>
+            <a href="menu.html">Productos</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="galeria.html">Galería</a>
+            <a href="contacto.html">Contacto</a>
+            <a href="blog.html">Blog</a>
+            <a href="carrito.html">Carrito</a>
+            <a href="login.html">Login</a>
+            <a href="#" onclick="logout()" id="logoutLink" style="display: none;">Cerrar Sesión</a>
+        </div>
+        <span class="user-info" id="userInfo"></span>
+    </nav>
+
+    <section class="section">
+        <h2>1. Aceptación de los Términos</h2>
+        <p>Al ingresar y utilizar el sitio web de <strong>Panadería Dulce Hogar</strong>, aceptas plenamente los términos y condiciones establecidos en este documento. Te pedimos leerlos cuidadosamente antes de hacer uso de nuestros servicios. Si no estás de acuerdo con alguno de ellos, por favor abstente de continuar navegando o realizando compras en línea.</p>
+
+        <h2>2. Descripción del Sistema</h2>
+        <p>Nuestro sistema en línea fue creado para ofrecer una experiencia moderna, práctica y segura a nuestros clientes. Desde esta plataforma, los usuarios pueden:</p>
+        <ul>
+            <li>Explorar el menú completo de productos frescos y artesanales.</li>
+            <li>Realizar pedidos personalizados en línea.</li>
+            <li>Agregar productos a un carrito virtual y confirmar su compra.</li>
+            <li>Registrarse o iniciar sesión para gestionar sus pedidos.</li>
+            <li>Consultar promociones, noticias, blogs y galería de productos.</li>
+            <li>Contactar directamente con nuestro equipo de atención al cliente.</li>
+        </ul>
+
+        <h2>3. Uso del Sitio Web</h2>
+        <p>El uso de este sitio debe realizarse de forma responsable, evitando cualquier intento de alterar, manipular o afectar negativamente la funcionalidad del sistema. Está estrictamente prohibido utilizar nuestros recursos con fines ilícitos, fraudulentos o contrarios a la buena fe comercial.</p>
+
+        <h2>4. Registro de Usuarios</h2>
+        <p>Para acceder a ciertas funciones, el usuario deberá crear una cuenta mediante el formulario de registro. El cliente se compromete a proporcionar información veraz, completa y actualizada. La cuenta es personal e intransferible; Panadería Dulce Hogar no se hace responsable por el uso indebido de las credenciales.</p>
+
+        <h2>5. Política de Pedidos y Pagos</h2>
+        <p>Los precios mostrados incluyen impuestos y pueden variar sin previo aviso. Una vez confirmado el pedido y procesado el pago, recibirás un correo de confirmación. Los métodos de pago aceptados incluyen efectivo en tienda, transferencia, y plataformas electrónicas seguras.</p>
+
+        <h2>6. Entregas y Envíos</h2>
+        <p>Las entregas se realizan dentro de las zonas especificadas en el sitio. Los tiempos de envío pueden variar según la disponibilidad del producto, la distancia y la demanda del momento. Panadería Dulce Hogar se compromete a mantener la frescura y calidad de todos los productos entregados.</p>
+
+        <h2>7. Devoluciones y Reembolsos</h2>
+        <p>Por tratarse de productos alimenticios, las devoluciones solo se aceptan en caso de defectos comprobables o errores de preparación. Las solicitudes deberán realizarse dentro de las primeras 24 horas después de la entrega, presentando el comprobante de compra.</p>
+
+        <h2>8. Propiedad Intelectual</h2>
+        <p>Todo el contenido del sitio (logotipos, textos, fotografías, recetas, diseño y código del sistema) pertenece exclusivamente a <strong>Panadería Dulce Hogar</strong>. Su reproducción, distribución o modificación sin autorización escrita está prohibida.</p>
+
+        <h2>9. Seguridad de la Información</h2>
+        <p>Nos comprometemos a proteger la información personal de todos los usuarios. Nuestro sistema utiliza tecnologías seguras para el almacenamiento y transmisión de datos. No compartimos ni vendemos la información personal a terceros sin consentimiento.</p>
+
+        <h2>10. Uso de Cookies</h2>
+        <p>Utilizamos cookies para mejorar tu experiencia de navegación, personalizar contenido y recordar tus preferencias. Puedes configurar tu navegador para bloquearlas, aunque algunas funciones del sitio podrían verse limitadas.</p>
+
+        <h2>11. Responsabilidad del Usuario</h2>
+        <p>El usuario se compromete a hacer un uso correcto del sistema, manteniendo la confidencialidad de sus datos de acceso y evitando acciones que comprometan la seguridad o estabilidad del sitio.</p>
+
+        <h2>12. Modificaciones del Sistema</h2>
+        <p>Panadería Dulce Hogar se reserva el derecho de actualizar, modificar o suspender temporalmente cualquier funcionalidad del sitio sin previo aviso, con el fin de mejorar la experiencia del usuario o garantizar su seguridad.</p>
+
+        <h2>13. Limitación de Responsabilidad</h2>
+        <p>El sitio puede contener enlaces a páginas externas o herramientas de terceros. No nos responsabilizamos del contenido, disponibilidad o políticas de dichos sitios. Los productos ofrecidos son elaborados artesanalmente, y pueden existir ligeras variaciones en su presentación o sabor.</p>
+
+        <h2>14. Atención al Cliente</h2>
+        <p>Para cualquier duda, queja o sugerencia, puedes contactarnos a través de nuestro formulario de contacto, por correo electrónico a <strong>contacto@dulcehogar.mx</strong> o directamente en nuestra tienda física. Nuestro equipo estará encantado de atenderte.</p>
+
+        <h2>15. Vigencia y Modificaciones de los Términos</h2>
+        <p>Estos términos estarán vigentes mientras el sitio permanezca activo. Panadería Dulce Hogar podrá actualizarlos en cualquier momento; los cambios se considerarán aceptados si el usuario continúa utilizando el sistema tras su publicación.</p>
+
+        <h2>16. Jurisdicción</h2>
+        <p>En caso de controversia, las partes se someterán a las leyes y tribunales competentes de la Ciudad de México, renunciando a cualquier otro fuero que pudiera corresponderles.</p>
+
+        <h2>17. Agradecimiento</h2>
+        <p>Agradecemos tu confianza en nuestra panadería. Cada visita, compra y opinión nos motiva a seguir creciendo y ofreciendo productos hechos con amor, calidad y tradición familiar.</p>
+    </section>
+
+    <footer>
+        &copy; 2025 Panadería Dulce Hogar. Todos los derechos reservados.
+    </footer>
+
+    <script>
+        function displayUserInfo() {
+            const user = JSON.parse(localStorage.getItem('loggedInUser'));
+            if (user) {
+                document.getElementById('userInfo').textContent = `Bienvenido, ${user.username}`;
+                document.getElementById('logoutLink').style.display = 'inline';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('loggedInUser');
+            localStorage.removeItem('cart');
+            window.location.reload();
+        }
+    </script>
+</body>
+</html>
